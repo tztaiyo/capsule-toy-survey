@@ -73,6 +73,7 @@ background:linear-gradient(#13225c00 calc(50% - 14px),#13225c14 50%,#fff0 50%) 0
 @media(min-width:600px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style></head><body>
 <div id="load">マシンを準備しています…<br>Getting the machines ready…</div>
+<script>addEventListener('error',()=>{const l=document.getElementById('load');if(l&&!l.hidden)l.innerHTML='この端末・ブラウザでは3D表示ができませんでした。<br>Chrome や Safari の最新版で開き直してください。<br><br>3D could not start on this device or browser.<br>Please reopen this page in the latest Chrome or Safari.'})</script>
 <canvas id="c" aria-label="3Dのカプセルトイマシン" tabindex="0"></canvas>
 <div id="intro" hidden><h1 id="h1"></h1><p id="lead"></p><p id="to" hidden></p></div>
 <div id="goal" hidden><p id="gt"></p><div id="gi"></div></div>
