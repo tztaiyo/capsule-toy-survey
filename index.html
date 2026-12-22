@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>まわせるカプセルトイ</title>
-<meta name="claude:search" content="指で回して遊べる3Dのカプセルトイ（ガチャガチャ、gachapon）を使った調査。同意と基本情報の質問、プレゼント探しの設定のあと、設定の違う3台を左から順に1〜3回ずつ回し、台ごとに紙の5段階アンケートに答える。3台目はコンプリートでギフトラッピングの演出があり、最後にもう1回回す台を選んで回答を送信する。日本語と英語に対応。">
+<meta name="claude:search" content="指で回して遊べる3Dのカプセルトイ（ガチャガチャ、gachapon）を使った調査。同意と基本情報の質問、プレゼント探しの設定のあと、設定の違う3台（ミステリー・シークレット・コンプリート）を左から順に1〜3回ずつ回し、台ごとに紙の5段階アンケートに答える。3台目はコンプリートでギフトラッピングの演出があり、最後にもう1回回す台を選んで回答を送信する。日本語と英語に対応。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
 <style>
 :root{color-scheme:light;--y:#ffcb2e;--b:#1d46c9;--r:#ee3f36;--ink:#13225c}
@@ -64,11 +64,11 @@ background:linear-gradient(#13225c00 calc(50% - 14px),#13225c14 50%,#fff0 50%) 0
 #goal{position:fixed;top:62px;left:50%;transform:translateX(-50%);background:#fffdf6;border-radius:16px;padding:6px 12px 8px;text-align:center;pointer-events:none;width:max-content;max-width:calc(100% - 24px)}
 #goal p{margin:0;font-weight:800;font-size:14px}#gi{display:flex;gap:2px;justify-content:center}#gi img{width:30px;height:30px}#gi .no{filter:brightness(0);opacity:.22}
 #pick{pointer-events:auto;background:#fffdf6;border-radius:20px;padding:16px 18px;width:min(440px,100%)}#pick h2{font-size:20px;line-height:1.35;text-wrap:balance;word-break:auto-phrase}
-#pb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}#pb button{background:var(--c);color:#fff;border-radius:14px;min-height:52px;padding:0 6px;box-shadow:0 4px 0 #0003}#pb button:active{transform:translateY(3px);box-shadow:0 1px 0 #0003}
+#pb{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}#pb button{background:var(--c);color:#fff;border-radius:14px;min-height:52px;padding:0 6px;box-shadow:0 4px 0 #0003}#pb button:active{transform:translateY(3px);box-shadow:0 1px 0 #0003}
 #res{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-weight:800;font-size:14px}#ri{display:flex;gap:2px;flex-wrap:wrap}#ri img{width:40px;height:40px}
 #opts.info{display:block;font-size:16px;margin-top:8px}#opts.info p{margin:0 0 8px;font-weight:500}#opts .sign{text-align:right;margin:0;font-size:14px;font-weight:800}#opts .note{margin-top:14px;font-weight:800}
 #opts.many{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px}#opts.many label{min-height:50px;gap:10px}#opts.many .cap{width:40px;height:40px}
-#ends span{max-width:48%}#ends span:last-child{text-align:right}
+#ends{font-size:13px;gap:8px}#ends span{white-space:nowrap}#ends span:last-child{text-align:right}
 #load{position:fixed;inset:0;display:grid;place-items:center;font-weight:800;text-align:center;padding:24px}
 @media(min-width:600px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style></head><body>
@@ -127,11 +127,11 @@ shuffle:false,maxSpins:3,questions:Q11,
   note:{ja:'コインを入れて、ハンドルを指でぐるっと回すと、カプセルが出てきます。',en:'Insert a coin and turn the handle with your finger to get a capsule.'}},
  patterns:[
  // A：中身も景品も見えない。7種すべて同じ確率
- {id:'A',title:{ja:'パターンA',en:'Pattern A'},price:'100',body:0x1d46c9,sign:0xee3f36,handle:0xee3f36,toys:ALL,hidden:true,odds:'even'},
+ {id:'A',title:{ja:'A：ミステリーガチャ',en:'A: Mystery'},price:'100',body:0x1d46c9,sign:0xee3f36,handle:0xee3f36,toys:ALL,hidden:true,odds:'even'},
  // B：ノーマル5種 各18%、シークレット2種 各5%
- {id:'B',title:{ja:'パターンB',en:'Pattern B'},price:'100',body:0xe23a34,sign:0x1d46c9,handle:0xffcb2e,toys:ALL},
+ {id:'B',title:{ja:'B：シークレットガチャ',en:'B: Secret'},price:'100',body:0xe23a34,sign:0x1d46c9,handle:0xffcb2e,toys:ALL},
  // C：Bと同じ確率。A・Bの結果を引き継いでコンプリートを目指す。そろうとギフトラッピング
- {id:'C',title:{ja:'パターンC',en:'Pattern C'},price:'100',body:0x6a3fc4,sign:0xf2701d,handle:0xf2701d,toys:ALL,gift:true}]};
+ {id:'C',title:{ja:'C：コンプリートガチャ',en:'C: Complete'},price:'100',body:0x6a3fc4,sign:0xf2701d,handle:0xf2701d,toys:ALL,gift:true}]};
 
 const $=i=>document.getElementById(i),T=THREE,PI=Math.PI,V=(x,y,z)=>new T.Vector3(x,y,z),rnd=(a,b)=>a+Math.random()*(b-a);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -149,8 +149,8 @@ en:{title:'Spin-it capsule toys',h1:'Spin three,<br>then tell us',lead:n=>`Go le
  cont:'Continue',wait:'You can look at these after this machine',shelf:'Collection',close:'Close',isnew:'New',secret:'Secret',none:'Not found yet',own:n=>'× '+n,done:(a,b)=>`${a} of ${b} machines done`,
  endh:'All three done',sending:'Sending your answers…',ok:'We got your answers. Thank you for your help.',ng:'Your answers could not be sent. Copy them and pass them to the person who sent you here.',copy:'Copy my answers',copied:'Copied',raw:'Answer data',
  next:'Next',submit:'Fold it up and hand it in',back:'Back',multi:'Choose any number',opt:'You can skip this one',on:'Sound on',off:'Sound off',cv:'3D capsule toy machine',p1:'1 play',p2:'yen',sw:'日本語',swl:'日本語に切り替える'}};
-Object.assign(TX.ja,{send:['','回答を送信'],thanks:['',''],declined:['',''],choose:['',''],toNext:'次へ',lastSpin:'最後の1回です',goal:n=>`コンプリートまで、あと${n}種！`,goalTxt:'全7種そろえると、ギフトラッピングでお渡しします。',goalShort:n=>`コンプリートまで あと${n}種`,compBadge:'コンプリート！',compH:'コンプリート！',compT:'7種そろったので、ギフトラッピングしました。',pickQ:'最後に、あと1回だけ回すなら、どのカプセルトイを選びますか？',sendH:'以上で質問は終了です。',sendT:'回答を送信してください。',thanksH:'ご協力いただきありがとうございました！',declinedH:'調査を終了しました',declinedT:'ご確認いただき、ありがとうございました。',ok2:'回答を送信しました。',result:'今回の結果',stopNext:'調査を終了する',toPlay:'カプセルトイへ'});
-Object.assign(TX.en,{send:['','Send answers'],thanks:['',''],declined:['',''],choose:['',''],toNext:'Next',lastSpin:'Your final spin',goal:n=>`Only ${n} more to complete the set!`,goalTxt:'Collect all 7 and we’ll gift-wrap them for you.',goalShort:n=>`${n} more to complete`,compBadge:'Complete!',compH:'Complete!',compT:'You collected all 7, so we gift-wrapped them.',pickQ:'Finally, if you could spin just one more time, which machine would you choose?',sendH:'That’s the end of the questions.',sendT:'Please send your answers.',thanksH:'Thank you very much for your cooperation!',declinedH:'The survey has ended',declinedT:'Thank you for taking a look.',ok2:'Your answers have been sent.',result:'This result',stopNext:'End the survey',toPlay:'Go to the machines'});
+Object.assign(TX.ja,{send:['','回答を送信'],thanks:['','もう一度遊ぶ'],declined:['',''],choose:['',''],toNext:'次へ',lastSpin:'最後の1回です',goal:n=>`コンプリートまで、あと${n}種！`,goalTxt:'全7種そろえると、ギフトラッピングでお渡しします。',goalShort:n=>`コンプリートまで あと${n}種`,compBadge:'コンプリート！',compH:'コンプリート！',compT:'7種そろったので、ギフトラッピングしました。',pickQ:'最後に、あと1回だけ回すなら、どのカプセルトイを選びますか？',sendH:'以上で質問は終了です。',sendT:'回答を送信してください。',thanksH:'ご協力いただきありがとうございました！',declinedH:'調査を終了しました',declinedT:'ご確認いただき、ありがとうございました。',ok2:'回答を送信しました。',result:'今回の結果',stopNext:'調査を終了する',toPlay:'カプセルトイへ'});
+Object.assign(TX.en,{send:['','Send answers'],thanks:['','Play again'],declined:['',''],choose:['',''],toNext:'Next',lastSpin:'Your final spin',goal:n=>`Only ${n} more to complete the set!`,goalTxt:'Collect all 7 and we’ll gift-wrap them for you.',goalShort:n=>`${n} more to complete`,compBadge:'Complete!',compH:'Complete!',compT:'You collected all 7, so we gift-wrapped them.',pickQ:'Finally, if you could spin just one more time, which machine would you choose?',sendH:'That’s the end of the questions.',sendT:'Please send your answers.',thanksH:'Thank you very much for your cooperation!',declinedH:'The survey has ended',declinedT:'Thank you for taking a look.',ok2:'Your answers have been sent.',result:'This result',stopNext:'End the survey',toPlay:'Go to the machines'});
 const X=()=>TX[LANG],tr=v=>v&&typeof v=='object'?v[LANG]??v.ja:v,key=v=>v&&typeof v=='object'?v.ja:v;
 const FONT='"Dela Gothic One","Hiragino Sans",sans-serif';
 
@@ -319,7 +319,7 @@ function set(s){stage=s;const x=X(),[h0,b0]=x[s],n=left(),F=fin();let h=h0,b=b0;
  if(s=='coin')h=F?x.lastSpin:MAX>1?x.left(n,MAX):h0;
  if(s=='toy')b=F?x.toNext:n?x.again(n):b0;
  const gc=s=='coin'&&M.P.gift&&!rec.wrapped;
- $('fin').hidden=!(s=='toy'&&n&&!F);$('hint').textContent=h;$('hint').hidden=!h;$('go').textContent=b;$('go').hidden=!b;
+ $('fin').hidden=F||!(s=='toy'&&n||s=='coin'&&n<MAX);$('hint').textContent=h;$('hint').hidden=!h;$('go').textContent=b;$('go').hidden=!b;
  $('name').hidden=!(s=='toy'||s=='look'||gc);if(gc){$('new').hidden=true;$('nm').textContent=x.goal(TOYS.length-have());$('ds').textContent=x.goalTxt}
  $('end').hidden=!ENDS.includes(s);if(ENDS.includes(s)){$('eh').textContent=x[s+'H'];$('et').textContent=s=='thanks'?x[endS]:x[s+'T']}
  $('pick').hidden=s!='choose';if(s=='choose')picker();
@@ -383,8 +383,12 @@ $('pb').onclick=e=>{const b=e.target.closest('button');if(!b||stage!='choose'||b
 async function doSubmit(){if(stage!='send')return;rec.submittedAt=now();keep(KEY,rec);S.add(conf);sfx.win(1);confetti(V(0,5,3),2.2);endS='sending';set('thanks');$('copy').hidden=$('raw').hidden=true;await send();endS=sent?'ok2':'ng';if(stage=='thanks'){set('thanks');$('copy').hidden=sent}}
 $('copy').onclick=async()=>{const t=JSON.stringify(rec,null,1);try{await navigator.clipboard.writeText(t);$('copy').textContent=X().copied}catch(e){$('raw').value=t;$('raw').hidden=false;$('raw').select()}};
 const back2=()=>{M.G.remove(cur);cur=null;burst.visible=false;const p=prev;view=['choose',...ENDS].includes(p)?'all':null;yaw=pitch=0;set(p)};
-const act=()=>{wake();({coin:insert,take,hold:open,toy:()=>{if(busy)return;if(fin()){rec.finalDone=true;keep(KEY,rec);flyUp(toSubmit)}else if(left())again();else openPaper()},look:back2,send:doSubmit}[stage]||(()=>{}))()};
-$('go').onclick=act;$('fin').onclick=()=>{wake();openPaper()};
+const act=()=>{wake();({coin:insert,take,hold:open,toy:()=>{if(busy)return;if(fin()){rec.finalDone=true;keep(KEY,rec);flyUp(toSubmit)}else if(left())again();else openPaper()},look:back2,send:doSubmit,thanks:replay}[stage]||(()=>{}))()};
+$('go').onclick=act;$('fin').onclick=()=>{wake();if(stage=='coin')stopHere();else openPaper()};
+// コインの場面でやめる：最後に出たフィギュアを屋根から戻して、アンケートへ
+function stopHere(){if(busy||fin()||!(rec.now||[]).length)return;const m=M,o=m.prizes.pop();if(o)m.G.remove(o);m.slots=m.prizes.length;const k=rec.now.at(-1);cur=bare(k);m.G.add(cur);burst.visible=true;burst.scale.setScalar(1);view='hold';spin=spinV=0;show(k,false,'toy');openPaper()}
+// 送信後にもう一度：新しい回答として最初の画面から
+async function replay(){$('go').hidden=true;try{await chain}catch(e){}try{localStorage.removeItem(KEY)}catch(e){}location.reload()}
 $('snd').onclick=()=>{sound=!sound;sndUI();wake()};
 const ICON=on=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5l5 4v-13l-5 4z" fill="currentColor"/>${on?'<path d="M16 9.2a4 4 0 0 1 0 5.6M18.6 6.6a7.6 7.6 0 0 1 0 10.8"/>':'<path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/>'}</svg>`;
 function sndUI(){$('snd').innerHTML=ICON(sound);$('snd').setAttribute('aria-label',sound?X().on:X().off)}
